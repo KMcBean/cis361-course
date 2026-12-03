@@ -120,11 +120,10 @@ class Drone:
         """Calculate and send the four motor speeds (provided)."""
         roll_input = K_ROLL_P * max(-1.0, min(1.0, roll)) + roll_rate + roll_move
         pitch_input = K_PITCH_P * max(-1.0, min(1.0, pitch)) + pitch_rate + pitch_move
-        altitude_error = target_alt - altitude + K_VERTICAL_OFFSET
-        if abs(altitude_error) < 1:
-            vertical_input = K_VERTICAL_P * altitude_error ** 3
-        else:
-            vertical_input = K_VERTICAL_P * altitude_error
+        # Clamp the altitude error to [-1, 1] so a big climb (like 5 m) is
+        # a steady rise instead of a sudden jolt of thrust
+        altitude_error = max(-1.0, min(1.0, target_alt - altitude + K_VERTICAL_OFFSET))
+        vertical_input = K_VERTICAL_P * altitude_error ** 3
         base = K_VERTICAL_THRUST + vertical_input
         speeds = [base - roll_input + pitch_input,
                   base + roll_input + pitch_input,

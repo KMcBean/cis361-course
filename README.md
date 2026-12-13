@@ -4,12 +4,12 @@ Course files for CIS 361 at Fullerton College (Spring 2027).
 
 ## Getting the files
 In VS Code: **Ctrl+Shift+P → Git: Clone**, paste this repo's URL, and pick a folder.
-Name your folder after yourself: `cis361-yourname`.
+Name your folder with your pilot handle, not your real name: `cis361-yourhandle` (for example, `cis361-falcon7`).
 Each week, get the new files with **Source Control → … → Pull**.
 You never push: this repo belongs to the instructor.
 
 ## Folders
-- `worlds/`: Webots worlds (open them in Webots R2025a)
+- `worlds/`: Webots worlds (open them in Webots R2027a)
 - `controllers/`: Python controllers; each folder holds one controller and its files
 
 ## Module 1
